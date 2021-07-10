@@ -1,5 +1,3 @@
-### Users
-
 `id` Show the active user id with login and group  
 `last` Show last logins on the system  
 `who` Show who is logged on the system  
