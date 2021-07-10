@@ -1,3 +1,34 @@
+#### Limits
+
+##### Per shell/script: 
+The shell limits are governed by `ulimit`. The status is checked with `ulimit -a`. For example to change the open files limit from 1024 to 10240 do:
+
+`ulimit -n 10240` This is only valid within the shell  
+
+The `ulimit` command can be used in a script to change the limits for the script only.
+
+##### Per user/process
+Login users and applications can be configured in `/etc/security/limits.conf`. For example:
+
+```
+cat /etc/security/limits.conf
+*   hard    nproc   250              # Limit user processes
+asterisk hard nofile 409600          # Limit application open files
+```
+
+##### System wide
+Kernel limits are set with sysctl. Permanent limits are set in `/etc/sysctl.conf.`
+
+`sysctl -a` View all system limits  
+`sysctl fs.file-max` View max open files limit  
+`sysctl fs.file-max=102400` Change max open files limit  
+`echo "1024 50000" > /proc/sys/net/ipv4/ip_local_port_range` port range  
+```
+cat /etc/sysctl.conf
+fs.file-max=102400                   # Permanent entry in sysctl.conf
+```
+`cat /proc/sys/fs/file-nr` How many file descriptors are in use  
+
 #### Reset root password
 
 ##### method 1  
