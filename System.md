@@ -75,3 +75,8 @@ Debian and Debian based distributions like Ubuntu or Knoppix use the command `up
 `update-rc.d sshd start 20 2 3 4 5 . stop 20 0 1 6 .` With explicit arguments  
 `update-rc.d -f sshd remove` Disable sshd for all runlevels  
 `shutdown -h now (or # poweroff)` Shutdown and halt the system
+
+### Kernel modules
+
+`lsmod` List all modules loaded in the kernel  
+`modprobe isdn` To load a module (here isdn)
