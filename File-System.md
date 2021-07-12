@@ -92,7 +92,7 @@ Suppose you need more swap (right now), say a 2GB file /swap2gb (Linux only).
 Suppose we want to access the SMB share myshare on the computer smbserver, the address as typed on a Windows PC is \\smbserver\myshare\. We mount on /mnt/smbshare. Warning> cifs wants an IP or DNS name, not a Windows name.
 
 `smbclient -U user -I 192.168.16.229 -L //smbshare/` List the shares  
-`mount -t smbfs -o username=winuser //smbserver/myshare /mnt/smbshare`
+`mount -t smbfs -o username=winuser //smbserver/myshare /mnt/smbshare`  
 `mount -t cifs -o username=winuser,password=winpwd //192.168.16.229/myshare /mnt/share`
 
 Mount Samba share through ssh tunnel  
