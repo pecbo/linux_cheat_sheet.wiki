@@ -12,7 +12,7 @@
 `man hier` Description of the file system hierarchy  
 `last reboot` Show system reboot history
 
-#### Hardware Informations
+### Hardware Informations
 
 Kernel detected hardware  
 `dmesg` Detected hardware and boot messages  
@@ -30,7 +30,7 @@ Kernel detected hardware
 `lshal` Show a list of all devices with their properties  
 `dmidecode` Show DMI/SMBIOS: hw info from the BIOS
 
-#### Load, statistics and messages
+### Load, statistics and messages
 
 The following commands are useful to find out what is going on on the system.
 `top` display and update the top cpu processes  
@@ -40,3 +40,38 @@ The following commands are useful to find out what is going on on the system.
 `ipcs -a` information on System V interprocess  
 `tail -n 500 /var/log/messages` Last 500 kernel/syslog messages  
 `tail /var/log/warn` System warnings messages see syslog.conf
+
+### Runlevels
+
+Once booted, the kernel starts `init` which then starts `rc` which starts all scripts belonging to a runlevel. The scripts are stored in /etc/init.d and are linked into /etc/rc.d/rcN.d with N the runlevel number.  
+The default runlevel is configured in /etc/inittab. It is usually 3 or 5:
+
+```
+# grep default: /etc/inittab                                         
+id:3:initdefault:
+```
+
+The actual runlevel can be changed with init. For example to go from 3 to 5:
+```
+# init 5                             # Enters runlevel 5
+```
+0       Shutdown and halt
+1       Single-User mode (also S)
+2       Multi-user without network
+3       Multi-user with network
+5       Multi-user with X
+6       Reboot
+
+Use `chkconfig` to configure the programs that will be started at boot in a runlevel.
+
+`chkconfig --list` List all init scripts  
+`chkconfig --list sshd` Report the status of sshd  
+`chkconfig sshd --level 35 on` Configure sshd for levels 3 and 5  
+`chkconfig sshd off` Disable sshd for all runlevels  
+
+Debian and Debian based distributions like Ubuntu or Knoppix use the command `update-rc.d` to manage the runlevels scripts. Default is to start in 2,3,4 and 5 and shutdown in 0,1 and 6.
+
+`update-rc.d sshd defaults` Activate sshd with the default runlevels  
+`update-rc.d sshd start 20 2 3 4 5 . stop 20 0 1 6 .` With explicit arguments  
+`update-rc.d -f sshd remove` Disable sshd for all runlevels  
+`shutdown -h now (or # poweroff)` Shutdown and halt the system
