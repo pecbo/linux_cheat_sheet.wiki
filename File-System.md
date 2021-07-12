@@ -69,18 +69,18 @@ For example the cdrom. If listed in /etc/fstab:
 `mount /dev/scd0 -t iso9660 -r /cdrom` typical SCSI cdrom  
 `mount /dev/sdc0 -t ntfs-3g /windows` typical SCSI
 
-Entry in /etc/fstab:
+Entry in /etc/fstab:  
 `/dev/cdrom   /media/cdrom  subfs noauto,fs=cdfss,ro,procuid,nosuid,nodev,exec 0 0`
 
-Remount a device without unmounting it. Necessary for fsck for example
+Remount a device without unmounting it. Necessary for fsck for example  
 `mount -o remount,ro /`
 
-Copy the raw data from a cdrom into an iso image (default 512 blocksize might cause problems):
+Copy the raw data from a cdrom into an iso image (default 512 blocksize might cause problems):  
 `dd if=/dev/cd0c of=file.iso bs=2048`
 
 ### Add swap on-the-fly
 
-Suppose you need more swap (right now), say a 2GB file /swap2gb (Linux only).
+Suppose you need more swap (right now), say a 2GB file /swap2gb (Linux only).  
 `dd if=/dev/zero of=/swap2gb bs=1024k count=2000`  
 `mkswap /swap2gb` create the swap area  
 `swapon /swap2gb` activate the swap. It now in use  
@@ -95,7 +95,7 @@ Suppose we want to access the SMB share myshare on the computer smbserver, the a
 `mount -t smbfs -o username=winuser //smbserver/myshare /mnt/smbshare`
 `mount -t cifs -o username=winuser,password=winpwd //192.168.16.229/myshare /mnt/share`
 
-Mount Samba share through ssh tunnel
+Mount Samba share through ssh tunnel  
 `ssh -C -f -N -p 20022 -L 445:127.0.0.1:445 me@server` connect on 20022, tunnel 445  
 `mount -t smbfs //colin@localhost/colin ~/mnt`  
 `mount_smbfs //colin:mypassword@127.0.0.1/private /Volumes/private` I use this on OSX + ssh  
@@ -105,7 +105,7 @@ Additionally with the package mount.cifs it is possible to store the credentials
 username=winuser
 password=winpwd
 ```
-And mount as follow:
+And mount as follow:  
 `mount -t cifs -o credentials=/home/user/.smb //192.168.16.229/myshare /mnt/smbshare`
 
 ### Mount an image
