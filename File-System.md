@@ -13,4 +13,8 @@ Change permission and ownership with `chmod` and `chown`. The default umask can 
 ```
 chmod 640 `find ./ -type f -print` # Change permissions to 640 for all files
 ```
-`chmod 751 `find ./ -type d -print`` Change permissions to 751 for all directories
+```
+chmod 751 `find ./ -type d -print` # Change permissions to 751 for all directories
+```
+
+### Disk information
