@@ -10,5 +10,5 @@ Change permission and ownership with `chmod` and `chown`. The default umask can 
 `find / -perm -u+s -print` Find all programs with the SUID bit  
 `chown user:group /path/to/file` Change the user and group ownership of a file  
 `chgrp group /path/to/file` Change the group ownership of a file  
-`chmod 640 `find ./ -type f -print`` Change permissions to 640 for all files  
+`chmod 640 \`find ./ -type f -print\`` Change permissions to 640 for all files  
 `chmod 751 `find ./ -type d -print`` Change permissions to 751 for all directories
