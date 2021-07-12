@@ -36,7 +36,7 @@ chmod 751 `find ./ -type d -print` # Change permissions to 751 for all directori
 `du -ks * | sort -n -r` Sort everything by size in kilobytes  
 `ls -lSr` Show files, biggest last
 
-Find opened files on a mount point with fuser or lsof:
+#### Find opened files on a mount point with fuser or lsof:
 ```
 # fuser -m /home                     # List processes accessing /home
 # lsof /home
