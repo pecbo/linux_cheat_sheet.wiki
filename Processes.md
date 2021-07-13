@@ -64,7 +64,7 @@ When started from a shell, processes can be brought in the background and back t
 # disown -h %1                       # detatch process from terminal, won't be killed at logout
 ```
 No straight forward way to re-attach the process to a new terminal, try reptyr (Linux).
-Use `nohup` to start a process which has to keep running when the shell is closed (immune to hangups).
+Use `nohup` to start a process which has to keep running when the shell is closed (immune to hangups).  
 `# nohup ping -i 60 > ping.log &`
 
 ### Top
@@ -74,3 +74,22 @@ The program `top` displays running information of processes. See also the progra
 * k [pid] Kill the process with pid.
 * 1 To display all processors statistics (Linux only)
 * R Toggle normal/reverse sort.
+
+### Signals/Kill
+
+Terminate or send a signal with `kill` or `killall`.
+```
+# ping -i 60 cb.vu > ping.log &
+[1] 4712
+# kill -s TERM 4712                  # same as kill -15 4712
+# killall -1 httpd                   # Kill HUP processes by exact name
+# pkill -9 http                      # Kill TERM processes by (part of) name
+# pkill -TERM -u www                 # Kill TERM processes owned by www
+# fuser -k -TERM -m /home            # Kill every process accessing /home (to umount)
+```
+Important signals are:  
+1       HUP (hang up)  
+2       INT (interrupt)  
+3       QUIT (quit)  
+9       KILL (non-catchable, non-ignorable kill)  
+15     TERM (software termination signal)
