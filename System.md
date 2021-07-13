@@ -1,45 +1,57 @@
 ### Running kernel and system information
 
-`uname -a` Get the kernel version  
-`lsb_release -a` Full release info of any LSB distribution  
-`cat /etc/SuSE-release` Get SuSE version  
-`cat /etc/debian_version` Get Debian version  
-`cat /etc/issue`
+```
+# uname -a                           # Get the kernel version (and BSD version)
+# lsb_release -a                     # Full release info of any LSB distribution
+# cat /etc/SuSE-release              # Get SuSE version
+# cat /etc/debian_version            # Get Debian version
+```
+```
+# uptime                             # Show how long the system has been running + load
+# hostname                           # system's host name
+# hostname -i                        # Display the IP address of the host. (Linux only)
+# man hier                           # Description of the file system hierarchy
+# last reboot                        # Show system reboot history
+```
 
-`uptime` Show how long the system has been running + load  
-`hostname` system's host name  
-`hostname -i` Display the IP address of the host. (Linux only)  
-`man hier` Description of the file system hierarchy  
-`last reboot` Show system reboot history
-
-### Hardware Informations
+### Hardware Information
 
 Kernel detected hardware  
-`dmesg` Detected hardware and boot messages  
-`lsdev` information about installed hardware  
-`dd if=/dev/mem bs=1k skip=768 count=256 2>/dev/null | strings -n 8` Read BIOS
-
-`cat /proc/cpuinfo` CPU model  
-`cat /proc/meminfo` Hardware memory  
-`grep MemTotal /proc/meminfo` Display the physical memory  
-`watch -n1 'cat /proc/interrupts` Watch changeable interrupts continuously  
-`free -m` Used and free memory (-m for MB)  
-`cat /proc/devices` Configured devices  
-`lspci -tv` Show PCI devices  
-`lsusb -tv` Show USB devices  
-`lshal` Show a list of all devices with their properties  
-`dmidecode` Show DMI/SMBIOS: hw info from the BIOS
+```
+# dmesg                              # Detected hardware and boot messages
+# lsdev                              # information about installed hardware
+# dd if=/dev/mem bs=1k skip=768 count=256 2>/dev/null | strings -n 8 # Read BIOS
+```
+```
+# cat /proc/cpuinfo                  # CPU model
+# cat /proc/meminfo                  # Hardware memory
+# grep MemTotal /proc/meminfo        # Display the physical memory
+# watch -n1 'cat /proc/interrupts'   # Watch changeable interrupts continuously
+# free -m                            # Used and free memory (-m for MB)
+# cat /proc/devices                  # Configured devices
+# lspci -tv                          # Show PCI devices
+# lsusb -tv                          # Show USB devices
+# lshal                              # Show a list of all devices with their properties
+# dmidecode                          # Show DMI/SMBIOS: hw info from the BIOS
+```
 
 ### Load, statistics and messages
 
 The following commands are useful to find out what is going on on the system.
-`top` display and update the top cpu processes  
-`mpstat 1` display processors related statistics  
-`vmstat 2` display virtual memory statistics  
-`iostat 2` display I/O statistics (2 s intervals)  
-`ipcs -a` information on System V interprocess  
-`tail -n 500 /var/log/messages` Last 500 kernel/syslog messages  
-`tail /var/log/warn` System warnings messages see syslog.conf
+```
+# top                                # display and update the top cpu processes
+# mpstat 1                           # display processors related statistics
+# vmstat 2                           # display virtual memory statistics
+# iostat 2                           # display I/O statistics (2 s intervals)
+# systat -vmstat 1                   # BSD summary of system statistics (1 s intervals)
+# systat -tcp 1                      # BSD tcp connections (try also -ip)
+# systat -netstat 1                  # BSD active network connections
+# systat -ifstat 1                   # BSD network traffic through active interfaces
+# systat -iostat 1                   # BSD CPU and and disk throughput
+# ipcs -a                            # information on System V interprocess
+# tail -n 500 /var/log/messages      # Last 500 kernel/syslog messages
+# tail /var/log/warn                 # System warnings messages see syslog.conf
+```
 
 ### Runlevels
 
@@ -64,19 +76,24 @@ The actual runlevel can be changed with init. For example to go from 3 to 5:
 
 Use `chkconfig` to configure the programs that will be started at boot in a runlevel.
 
-`chkconfig --list` List all init scripts  
-`chkconfig --list sshd` Report the status of sshd  
-`chkconfig sshd --level 35 on` Configure sshd for levels 3 and 5  
-`chkconfig sshd off` Disable sshd for all runlevels  
-
+```
+# chkconfig --list                   # List all init scripts
+# chkconfig --list sshd              # Report the status of sshd
+# chkconfig sshd --level 35 on       # Configure sshd for levels 3 and 5
+# chkconfig sshd off                 # Disable sshd for all runlevels
+```
 Debian and Debian based distributions like Ubuntu or Knoppix use the command `update-rc.d` to manage the runlevels scripts. Default is to start in 2,3,4 and 5 and shutdown in 0,1 and 6.
 
-`update-rc.d sshd defaults` Activate sshd with the default runlevels  
-`update-rc.d sshd start 20 2 3 4 5 . stop 20 0 1 6 .` With explicit arguments  
-`update-rc.d -f sshd remove` Disable sshd for all runlevels  
-`shutdown -h now (or # poweroff)` Shutdown and halt the system
+```
+# update-rc.d sshd defaults          # Activate sshd with the default runlevels
+# update-rc.d sshd start 20 2 3 4 5 . stop 20 0 1 6 .  # With explicit arguments
+# update-rc.d -f sshd remove         # Disable sshd for all runlevels
+# shutdown -h now (or # poweroff)    # Shutdown and halt the system
+```
 
 ### Kernel modules
 
-`lsmod` List all modules loaded in the kernel  
-`modprobe isdn` To load a module (here isdn)
+```
+# lsmod                              # List all modules loaded in the kernel
+# modprobe isdn                      # To load a module (here isdn)
+```
