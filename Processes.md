@@ -1,4 +1,5 @@
 ### Listing and PIDs
+
 Each process has a unique number, the PID. A list of all running process is retrieved with ps.  
 ```
 # ps -auxefw                         # Extensive list of all running process
@@ -44,3 +45,32 @@ FreeBSD uses idprio/rtprio (0 = max priority, 31 = most idle):
 # idprio 31 -1234                    # set PID 1234 with lowest priority
 # idprio -t -1234                    # -t removes any real time/idle priority
 ```
+### Background/Foreground
+
+When started from a shell, processes can be brought in the background and back to the foreground with [Ctrl]-[Z] (^Z), `bg` and `fg`. List the processes with `jobs`. When needed detach from the terminal with `disown`.
+```
+# ping cb.vu > ping.log
+^Z                                   # ping is suspended (stopped) with [Ctrl]-[Z] 
+# bg                                 # put in background and continues running
+# jobs -l                            # List processes in background
+[1]  - 36232 Running                       ping cb.vu > ping.log
+[2]  + 36233 Suspended (tty output)        top
+# fg %2                              # Bring process 2 back in foreground
+```
+```
+# make                               # start a long compile job but need to leave the terminal
+^Z                                   # suspended (stopped) with [Ctrl]-[Z] 
+# bg                                 # put in background and continues running
+# disown -h %1                       # detatch process from terminal, won't be killed at logout
+```
+No straight forward way to re-attach the process to a new terminal, try reptyr (Linux).
+Use `nohup` to start a process which has to keep running when the shell is closed (immune to hangups).
+`# nohup ping -i 60 > ping.log &`
+
+### Top
+
+The program `top` displays running information of processes. See also the program `htop` from htop.sourceforge.net (a more powerful version of top) which runs on Linux and FreeBSD (ports/sysutils/htop/). While top is running press the key h for a help overview. Useful keys are:
+* u [user name] To display only the processes belonging to the user. Use + or blank to see all users
+* k [pid] Kill the process with pid.
+* 1 To display all processors statistics (Linux only)
+* R Toggle normal/reverse sort.
