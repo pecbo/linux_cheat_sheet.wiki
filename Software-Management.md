@@ -14,7 +14,7 @@ export ftp_proxy=http://proxy_server:3128
 # zypper remove vim                  # Remove the package vim
 # zypper info vim                    # Information about a package
 # zypper search vim                  # Search packages with vim
-# zypper update vim                  # Search packages with vim
+# zypper update vim                  # Update vim package
 ```
 
 ### RPM based
