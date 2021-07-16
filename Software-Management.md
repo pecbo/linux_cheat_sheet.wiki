@@ -4,7 +4,7 @@ export http_proxy=http://proxy_server:3128
 export ftp_proxy=http://proxy_server:3128
 ```
 
-### SuSE zypper - [cheat sheet]: https://en.opensuse.org/SDB:Zypper_usage
+### SuSE zypper - [cheat sheet](https://en.opensuse.org/SDB:Zypper_usage)
 ```
 # zypper lr | grep backports         # List repos
 # zypper ar -f http://repo REPO      # Add a new repo
