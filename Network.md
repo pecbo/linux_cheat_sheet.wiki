@@ -207,6 +207,7 @@ Nmap is a port scanner with OS detection, it is usually installed on most distri
 ```
 # nmap cb.vu               # scans all reserved TCP ports on the host
 # nmap -sP 192.168.16.0/24 # Find out which IP are used and by which host on 0/24
+# nmap -p 443 -PN 192.168.0.1 # scan for port 443 without ping
 # nmap -sS -sV -O cb.vu    # Do a stealth SYN scan with version and OS detection
 PORT      STATE  SERVICE             VERSION
 22/tcp    open   ssh                 OpenSSH 3.8.1p1 FreeBSD-20060930 (protocol 2.0)
