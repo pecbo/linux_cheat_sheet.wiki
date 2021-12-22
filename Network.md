@@ -194,6 +194,7 @@ Bmon is a small console bandwidth monitor and can display the flow on different 
 # tcpdump -i eth0 -X port \(110 or 143\)          # Check if pop or imap is secure
 # tcpdump -n -i eth0 icmp                         # Only catch pings
 # tcpdump -i eth0 -s 0 -A port 80 | grep GET      # -s 0 for full packet -A for ASCII
+# timeout 60 tcpdump -n -i eth0 -w dump icmp &    # run for 60s and write output to a file
 ```
 Additional important options:
 -A     Print each packets in clear text (without header)
