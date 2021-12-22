@@ -2,24 +2,24 @@
 
 #### Linux
 ```
-# ethtool eth0              # Show the ethernet status (replaces mii-diag)
-# ethtool -s eth0 speed 100 duplex full # Force 100Mbit Full duplex
-# ethtool -s eth0 autoneg off # Disable auto negotiation
-# ethtool -p eth1           # Blink the ethernet led - very useful when supported
-# ip link show              # Display all interfaces on Linux (similar to ifconfig)
-# ip link set eth0 up       # Bring device up (or down). Same as "ifconfig eth0 up"
-# ip addr show              # Display all IP addresses on Linux (similar to ifconfig)
-# ip neigh show             # Similar to arp -a
+# ethtool eth0                           # Show the ethernet status (replaces mii-diag)
+# ethtool -s eth0 speed 100 duplex full  # Force 100Mbit Full duplex
+# ethtool -s eth0 autoneg off            # Disable auto negotiation
+# ethtool -p eth1                        # Blink the ethernet led - very useful when supported
+# ip link show                           # Display all interfaces on Linux (similar to ifconfig)
+# ip link set eth0 up                    # Bring device up (or down). Same as "ifconfig eth0 up"
+# ip addr show                           # Display all IP addresses on Linux (similar to ifconfig)
+# ip neigh show                          # Similar to arp -a
 ```
 
 #### Other OSes
 ```
-# ifconfig fxp0             # Check the "media" field on FreeBSD
-# arp -a                    # Check the router (or host) ARP entry (all OS)
-# ping cb.vu                # The first thing to try...
-# traceroute cb.vu          # Print the route path to destination
-# ifconfig fxp0 media 100baseTX mediaopt full-duplex # 100Mbit full duplex (FreeBSD)
-# netstat -s                # System-wide statistics for each network protocol
+# ifconfig fxp0                                       # Check the "media" field on FreeBSD
+# arp -a                                              # Check the router (or host) ARP entry (all OS)
+# ping cb.vu                                          # The first thing to try...
+# traceroute cb.vu                                    # Print the route path to destination
+# ifconfig fxp0 media 100baseTX mediaopt full-duplex  # 100Mbit full duplex (FreeBSD)
+# netstat -s                                          # System-wide statistics for each network protocol
 ```
 
 Additional commands which are not always installed per default but easy to find:
@@ -205,10 +205,10 @@ Additional important options:
 #### Scan with nmap
 Nmap is a port scanner with OS detection, it is usually installed on most distributions and is also available for Windows.  
 ```
-# nmap cb.vu               # scans all reserved TCP ports on the host
-# nmap -sP 192.168.16.0/24 # Find out which IP are used and by which host on 0/24
-# nmap -p 443 -PN 192.168.0.1 # scan for port 443 without ping
-# nmap -sS -sV -O cb.vu    # Do a stealth SYN scan with version and OS detection
+# nmap cb.vu                   # scans all reserved TCP ports on the host
+# nmap -sP 192.168.16.0/24     # Find out which IP are used and by which host on 0/24
+# nmap -p 443 -PN 192.168.0.1  # scan for port 443 without ping
+# nmap -sS -sV -O cb.vu        # Do a stealth SYN scan with version and OS detection
 PORT      STATE  SERVICE             VERSION
 22/tcp    open   ssh                 OpenSSH 3.8.1p1 FreeBSD-20060930 (protocol 2.0)
 25/tcp    open   smtp                Sendmail smtpd 8.13.6/8.13.6
