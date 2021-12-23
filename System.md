@@ -91,6 +91,22 @@ Debian and Debian based distributions like Ubuntu or Knoppix use the command `up
 # shutdown -h now (or # poweroff)    # Shutdown and halt the system
 ```
 
+### systemd
+
+#### Working with services
+```
+systemctl stop service               # Stop a running service
+systemctl start service              # Start a service
+systemctl restart service            # Restart a running service
+systemctl reload service             # Reload all config files in service
+systemctl daemon-reload              # Reload changed unit files
+systemctl status service             # See if service is running/enabled
+systemctl --failed                   # Shows services that failed to run
+systemctl reset-failed               # Resets any units from failed state
+systemctl enable service             # Enable a service to start on boot
+systemctl disable service            # Disable service--won’t start at boot
+```
+
 ### Kernel modules
 
 ```
