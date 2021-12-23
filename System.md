@@ -99,7 +99,6 @@ systemctl --type=service                  # List all services
 systemctl --type=service --state=active   # List all active services
 systemctl --type=service --state=running  # List all running services
 
-
 systemctl is-active service               # Check if the service is running
 systemctl is-enabled service              # Check if the service is enabled on boot
 systemctl is-failed service               # Check if the service is failed to start
@@ -117,6 +116,22 @@ systemctl show service                    # Show properties of a service (or oth
 systemctl edit service                    # Create snippit to drop in unit file
 systemctl edit --full service             # Edit entire unit file for service
 systemctl -H host status network          # Run any systemctl command remotely
+```
+
+#### Viewing log messages
+```
+journalctl                                # Show all collected log messages
+journalctl -u service                     # See service messages
+journalctl -f                             # Follow messages as they appear
+journalctl -k                             # Show only kernel messages
+```
+
+#### Changing System States
+```
+systemctl reboot                          # Reboot the system (reboot.target)
+systemctl poweroff                        # Power off the system (poweroff.target)
+systemctl emergency                       # Put in emergency mode (emergency.target)
+systemctl default                         # Back to default target (multi-user.target)
 ```
 
 ### Kernel modules
