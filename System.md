@@ -40,6 +40,7 @@ Kernel detected hardware
 The following commands are useful to find out what is going on on the system.
 ```
 # top                                       # display and update the top cpu processes
+# top -c -b -o +%MEM | head -n 22           # processes sorted by memory usage
 # mpstat 1                                  # display processors related statistics
 # vmstat 2                                  # display virtual memory statistics
 # iostat 2                                  # display I/O statistics (2 s intervals)
