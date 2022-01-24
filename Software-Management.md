@@ -20,6 +20,7 @@ export ftp_proxy=http://proxy_server:3128
 ### RPM based
 ```
 # rpm -qa                            # List installed packages (RH, SuSE, RPM based)
+# rpm -qa --last                     # List all recently updated packages
 # rpm -ql package-name               # list the files for INSTALLED package
 # rpm -qlp package.rpm               # list the files inside package
 # rpm -i pkgname.rpm                 # install the package (RH, SuSE, RPM based)
