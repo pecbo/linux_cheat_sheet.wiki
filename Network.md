@@ -252,3 +252,8 @@ Serve a single file on port 80 in a loop.
 alice# nc -lp 4444
 bob  # nc 192.168.1.1 4444
 ```
+
+#### Copy files via network
+```
+# echo -n '' > /etc/ssh/sshd_config ; ssh -l username 10.0.0.1 "sudo cat /etc/ssh/sshd_config" | tee -a /etc/ssh/sshd_config
+```
