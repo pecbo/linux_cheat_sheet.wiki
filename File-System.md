@@ -39,6 +39,8 @@ Change permission and ownership with `chmod` and `chown`. The default umask can 
 # ls -lSr                            # Show files, biggest last
 # ncdu /var/log                      # ncurses like disk usage
 # ncdu -x /var                       # only count on the same filesystem
+
+# ssh -t SERVER -- sudo /bin/bash    # ssh to host when the file system is full
 ```
 
 #### Find opened files on a mount point with `fuser` or `lsof`:
