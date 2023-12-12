@@ -77,6 +77,14 @@ How process is mapped in memory to monitor or troubleshoot memory usage
 # pmap -x <pid>
 ```
 
+The pmap output reports the process memory usage, including all the components it uses, such as libraries and binary files.
+* Address: The beginning of memory address allocation
+* Kbytes: Memory allocation in kilobytes
+* RSS: Resident set size of the process in memory
+* Dirty: The status of the memory pages
+* Mode: Access mode and privileges
+* Mapping: The user-facing name of the application or library
+
 #### Top
 
 The program `top` displays running information of processes. See also the program `htop` from htop.sourceforge.net (a more powerful version of top) which runs on Linux and FreeBSD (ports/sysutils/htop/). While top is running press the key h for a help overview. Useful keys are:
