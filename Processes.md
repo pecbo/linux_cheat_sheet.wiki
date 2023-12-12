@@ -67,7 +67,17 @@ No straight forward way to re-attach the process to a new terminal, try reptyr (
 Use `nohup` to start a process which has to keep running when the shell is closed (immune to hangups).  
 `# nohup ping -i 60 > ping.log &`
 
-### Top
+### Analyze
+
+#### pmap
+
+How process is mapped in memory to monitor or troubleshoot memory usage
+
+```
+# pmap -x <pid>
+```
+
+#### Top
 
 The program `top` displays running information of processes. See also the program `htop` from htop.sourceforge.net (a more powerful version of top) which runs on Linux and FreeBSD (ports/sysutils/htop/). While top is running press the key h for a help overview. Useful keys are:
 * u [user name] To display only the processes belonging to the user. Use + or blank to see all users
