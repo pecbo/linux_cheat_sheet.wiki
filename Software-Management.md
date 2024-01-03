@@ -27,6 +27,37 @@ export ftp_proxy=http://proxy_server:3128
 # rpm -e pkgname                     # Remove package
 ```
 
+### YUM
+```
+# yum list available                 # List all available packages
+# yum list installed                 # List all installed packages
+# yum list all                       # List installed and available packages
+# yum list kernel                    # List installed and available kernel packages
+
+# yum info vi                        # List info about vi package
+# yum deplist vi                     # List dependencies and packages providing them
+# yum provides “*bin/top”            # Show package that contains top command
+# yum search vi                      # Find packages with vi in name or description
+# yum updateinfo security            # Get info on available security updates
+
+# yum grouplist                      # List names of installed and available package groups
+# yum groupinfo “Web Server”         # See packages in Web Server group
+# yum groupinstall “Web server”      # Install Web Server packages
+
+# yum install vi                     # Install the vi package
+# yum check-update                   # Query repositories for available package updates
+# yum update                         # Update all packages with available updates
+# yum update vi                      # Update the vi package (if available)
+# yum update --security              # Apply security-related package updates
+# yum update-to nginx-1.12.2-1.el7   # Update one or all packages to a particular version
+# yum localinstall vi-1-1.el7.rpm    # Install vi package from local directory
+# yum downgrade vi                   # Downgrade the vi package to an earlier version
+# yum reinstall vi                   # Reinstall vi (to replace any deleted files)
+# yum swap ftp lftp                  # Remove ftp package and install lftp package
+# yum remove vi                      # Remove the vi package and dependencies
+
+```
+
 ### Debian
 ```
 # dpkg -l                            # Debian, Ubuntu
