@@ -27,7 +27,7 @@ export ftp_proxy=http://proxy_server:3128
 # rpm -e pkgname                     # Remove package
 ```
 
-### YUM
+### YUM - [cheat sheet](https://access.redhat.com/sites/default/files/attachments/rh_yum_cheatsheet_1214_jcs_print-1.pdf)
 ```
 # yum list available                 # List all available packages
 # yum list installed                 # List all installed packages
