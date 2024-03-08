@@ -40,6 +40,10 @@ export ftp_proxy=http://proxy_server:3128
 # yum search vi                      # Find packages with vi in name or description
 # yum updateinfo security            # Get info on available security updates
 
+# yum history list nginx             # History of a package
+# yum history package-list nginx     # Complete history of a package
+# yum history info 23                # Detailed information of ID #24
+
 # yum grouplist                      # List names of installed and available package groups
 # yum groupinfo “Web Server”         # See packages in Web Server group
 # yum groupinstall “Web server”      # Install Web Server packages
